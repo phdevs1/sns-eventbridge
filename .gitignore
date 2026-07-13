@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# CDK
+cdk.out/
+cdk.context.json
+*.d.ts
+!**/*.d.ts.map
+
+# Build / TS
+dist/
+*.tsbuildinfo
+
+# Test / coverage
+coverage/
+
+# Env & secrets — never commit credentials
+.env
+.env.*
+*.pem
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
