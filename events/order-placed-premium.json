@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "occurredAt": "2026-07-13T10:05:00.000Z",
+  "correlationId": "ord-2000",
+  "idempotencyKey": "ord-2000-placed",
+  "orderId": "ord-2000",
+  "customerId": "cust-vip-001",
+  "tier": "premium",
+  "channel": "web",
+  "currency": "USD",
+  "amount": 999,
+  "items": [{ "sku": "LAPTOP-X1", "quantity": 1, "unitPrice": 999 }],
+  "shippingCountry": "US"
+}

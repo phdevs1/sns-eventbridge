@@ -32,16 +32,16 @@ Lambdas/scripts con AWS SDK v3.
 
 3. **cdk-nag (ruleset AWS Solutions) como TEST determinista** (`test/cdk-nag.test.ts`),
    no como aspecto de synth. Contexto del cambio reciente: cdk-nag v3 abandonó el
-   modelo `Aspects.of(app).add(...)` de v2 y ahora sus packs son *policy validation
-   plugins* de CDK. Pero esa ruta (CLI) exige que el core de CDK popule `appConstruct`
+   modelo `Aspects.of(app).add(...)` de v2 y ahora sus packs son _policy validation
+   plugins_ de CDK. Pero esa ruta (CLI) exige que el core de CDK popule `appConstruct`
    en el contexto de validación, lo que `aws-cdk-lib 2.261.0` todavía NO hace; por eso
    registrar el plugin con `Validations.of(app).addPlugins(...)` produce un reporte
    vacío (verificado empíricamente). Solución vigente: invocar `pack.validateScope(
-   stack)` desde Jest, que sí recorre el árbol hoy y falla la build ante violaciones.
+stack)` desde Jest, que sí recorre el árbol hoy y falla la build ante violaciones.
    Las excepciones se marcarán con `Validations.of(scope).acknowledge({ id, reason })`
    (sustituye al `NagSuppressions` de v2) y se justificarán; ninguna en Fase 0.
    Alternativa considerada: pinnear **cdk-nag v2** (modelo `Aspects`, corre en `cdk
-   synth`) — funciona pero es el major anterior; se descartó por preferir la versión
+synth`) — funciona pero es el major anterior; se descartó por preferir la versión
    vigente + un enganche que funcione hoy. Se migrará a la ruta del CLI cuando el core
    de CDK soporte `appConstruct`. Doc: cdk-nag → https://github.com/cdklabs/cdk-nag [verificar]
 

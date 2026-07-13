@@ -5,8 +5,12 @@
  * pueden decidirse ad-hoc en cada stack (deriva de nombres, tags de cost-allocation
  * inconsistentes). Centralizarlo aquí lo convierte en un contrato único y testeable.
  */
+import { RemovalPolicy } from 'aws-cdk-lib';
 
 export type EnvName = 'dev' | 'staging' | 'prod';
+
+/** Namespace único de métricas custom (Powertools Metrics) en todo el sistema. */
+export const METRICS_NAMESPACE = 'OrderFlow';
 
 export interface OrderFlowEnv {
   /** Nombre lógico del entorno; entra en el nombre de cada recurso. */
@@ -57,4 +61,13 @@ export function commonTags(env: OrderFlowEnv): Record<string, string> {
     Environment: env.envName,
     ManagedBy: 'CDK',
   };
+}
+
+/**
+ * Política de borrado por entorno: en prod se RETIENE el estado (evita perder datos
+ * ante un `cdk destroy` accidental); en dev/staging se DESTRUYE para iterar sin
+ * residuos. Centralizado para no repetir el ternario en cada stack.
+ */
+export function resolveRemovalPolicy(env: OrderFlowEnv): RemovalPolicy {
+  return env.envName === 'prod' ? RemovalPolicy.RETAIN : RemovalPolicy.DESTROY;
 }

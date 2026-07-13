@@ -1,26 +1,50 @@
 # Dependencies
 node_modules/
+.npm/
 
 # CDK
 cdk.out/
 cdk.context.json
-*.d.ts
-!**/*.d.ts.map
+.cdk.staging/
 
-# Build / TS
+# Build / TypeScript
 dist/
 *.tsbuildinfo
+# tsc no emite en este repo (--noEmit + ts-node); si algún día emite, ignora artefactos:
+lib/**/*.js
+lib/**/*.d.ts
+bin/**/*.js
+src/**/*.js
 
 # Test / coverage
 coverage/
+.jest-cache/
 
-# Env & secrets — never commit credentials
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env & secretos — NUNCA commitear credenciales
 .env
 .env.*
+!.env.example
 *.pem
+*.key
+.aws/
+
+# LocalStack (pruebas de integración locales, fase de testing)
+.localstack/
+volume/
 
 # Editor / OS
 .DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
 .idea/
 .vscode/*
 !.vscode/extensions.json

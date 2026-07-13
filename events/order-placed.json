@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "occurredAt": "2026-07-13T10:00:00.000Z",
+  "correlationId": "ord-1000",
+  "idempotencyKey": "ord-1000-placed",
+  "orderId": "ord-1000",
+  "customerId": "cust-std-042",
+  "tier": "standard",
+  "channel": "mobile",
+  "currency": "USD",
+  "amount": 120,
+  "items": [{ "sku": "MUG-BLUE", "quantity": 3, "unitPrice": 40 }],
+  "shippingCountry": "PE"
+}

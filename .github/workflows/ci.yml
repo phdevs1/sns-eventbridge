@@ -1,0 +1,49 @@
+name: CI
+
+# Lint + build + tests (incluyen cdk-nag) + synth en cada push/PR.
+# NO despliega ni requiere credenciales AWS: todo se valida en memoria.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancela ejecuciones antiguas del mismo ref para ahorrar minutos.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # npm ci = instalación reproducible desde package-lock.json (versiones fijadas).
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Type-check
+        run: npm run build
+
+      # Los tests incluyen la auditoría de seguridad cdk-nag (validateScope).
+      - name: Test (incluye cdk-nag)
+        run: npm test
+
+      # Synth con env de ejemplo (no toca AWS). Verifica que el árbol sintetiza.
+      - name: CDK synth
+        run: npm run synth
+        env:
+          CDK_DEFAULT_ACCOUNT: '111111111111'
+          CDK_DEFAULT_REGION: us-east-1

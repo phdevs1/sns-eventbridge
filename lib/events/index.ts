@@ -4,3 +4,5 @@
  * OrderStatusChanged, ...) como tipos que extienden BaseEventDetail.
  */
 export * from './base';
+export * from './order-events';
+export * from './payment-events';

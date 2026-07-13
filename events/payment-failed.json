@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "occurredAt": "2026-07-13T10:20:00.000Z",
+  "correlationId": "ord-2000",
+  "idempotencyKey": "pay-9001-failed",
+  "paymentId": "pay-9001",
+  "orderId": "ord-2000",
+  "status": "FAILED",
+  "amount": 320,
+  "currency": "USD",
+  "method": "card",
+  "riskScore": 88,
+  "processorReference": "PSP-REF-931",
+  "failureReason": "insufficient_funds"
+}

@@ -1,9 +1,9 @@
-import { Stack, StackProps, RemovalPolicy, Duration, CfnOutput, Tags } from 'aws-cdk-lib';
+import { Stack, StackProps, Duration, CfnOutput, Tags } from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 import * as kms from 'aws-cdk-lib/aws-kms';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 
-import { OrderFlowEnv, resourceName } from '../../config/environment';
+import { OrderFlowEnv, resourceName, resolveRemovalPolicy } from '../../config/environment';
 import { IdempotencyStore } from '../constructs/foundation/idempotency-store';
 
 export interface FoundationStackProps extends StackProps {
@@ -30,9 +30,7 @@ export class FoundationStack extends Stack {
     super(scope, id, props);
 
     const { orderflowEnv } = props;
-    // En dev iteramos rápido (DESTROY); en prod protegemos el estado (RETAIN).
-    const removalPolicy =
-      orderflowEnv.envName === 'prod' ? RemovalPolicy.RETAIN : RemovalPolicy.DESTROY;
+    const removalPolicy = resolveRemovalPolicy(orderflowEnv);
 
     // Tag de componente para desglosar costos por dominio en Cost Explorer.
     Tags.of(this).add('Component', 'foundation');

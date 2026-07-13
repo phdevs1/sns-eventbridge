@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "occurredAt": "2026-07-13T10:10:00.000Z",
+  "correlationId": "ord-2000",
+  "idempotencyKey": "ord-2000-PAID",
+  "orderId": "ord-2000",
+  "status": "PAID",
+  "previousStatus": "PLACED",
+  "sequence": 1
+}

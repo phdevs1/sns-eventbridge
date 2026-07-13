@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "occurredAt": "2026-07-13T10:15:00.000Z",
+  "correlationId": "ord-2000",
+  "idempotencyKey": "pay-9000-received",
+  "paymentId": "pay-9000",
+  "orderId": "ord-2000",
+  "status": "RECEIVED",
+  "amount": 999,
+  "currency": "USD",
+  "method": "card",
+  "riskScore": 12,
+  "processorReference": "PSP-REF-930"
+}
